@@ -49,6 +49,7 @@ set (OM_CXXTEST_HEADERS
   PkPdComplianceSuite.h
   ChaChaSuite.h
   XoshiroSuite.h
+  ClinicalAccessSuite.h
 )
 
 add_custom_command (OUTPUT tests.cpp
