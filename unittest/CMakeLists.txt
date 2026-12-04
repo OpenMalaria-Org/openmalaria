@@ -42,6 +42,7 @@ set (OM_CXXTEST_HEADERS
   CMDecisionTreeSuite.h
   AgeGroupInterpolationSuite.h
   DecayFunctionSuite.h
+  SamplerSuite.h
   PennyInfectionSuite.h
   MolineauxInfectionSuite.h
   #MosqLifeCycleSuite.h
