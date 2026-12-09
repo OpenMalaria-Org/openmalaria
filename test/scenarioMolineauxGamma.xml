@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- This file is part of OpenMalaria.
+Copyright © 2005-2026 Swiss Tropical and Public Health Institute
+Copyright © 2005-2015 Liverpool School Of Tropical Medicine
+Copyright © 2020-2026 University of Basel
+Copyright © 2025-2026 The Kids Research Institute Australia
+
+OpenMalaria is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public Licence as published by
+the Free Software Foundation; either version 2 of the Licence, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public Licence for more details.
+
+You should have received a copy of the GNU General Public Licence
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor,
+Boston, MA 02110-1301, USA. -->
+<om:scenario xmlns:om="http://openmalaria.org/schema/scenario_50"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             name="Molineaux Gamma sampling 1-day test"
+             schemaVersion="50"
+             xsi:schemaLocation="http://openmalaria.org/schema/scenario_50 scenario_current.xsd">
+  <!-- End-to-end test of Molineaux within-host model with FIRST_LOCAL_MAXIMUM_GAMMA and MEAN_DURATION_GAMMA on 1-day timestep. -->
+  <demography maximumAgeYrs="90" name="Ifakara" popSize="120">
+    <ageGroup lowerbound="0">
+      <group poppercent="3.474714994" upperbound="1"/>
+      <group poppercent="12.76004028" upperbound="5"/>
+      <group poppercent="14.52151394" upperbound="10"/>
+      <group poppercent="12.75565434" upperbound="15"/>
+      <group poppercent="10.836323739" upperbound="20"/>
+      <group poppercent="8.393312454" upperbound="25"/>
+      <group poppercent="7.001421452" upperbound="30"/>
+      <group poppercent="5.800587654" upperbound="35"/>
+      <group poppercent="5.102136612" upperbound="40"/>
+      <group poppercent="4.182561874" upperbound="45"/>
+      <group poppercent="3.339409351" upperbound="50"/>
+      <group poppercent="2.986112356" upperbound="55"/>
+      <group poppercent="2.555766582" upperbound="60"/>
+      <group poppercent="2.332763433" upperbound="65"/>
+      <group poppercent="1.77400255" upperbound="70"/>
+      <group poppercent="1.008525491" upperbound="75"/>
+      <group poppercent="0.74167341" upperbound="80"/>
+      <group poppercent="0.271863401" upperbound="85"/>
+      <group poppercent="0.161614642" upperbound="90"/>
+    </ageGroup>
+  </demography>
+  <monitoring name="surveys" startDate="2001-01-01">
+    <SurveyOptions>
+      <option name="nHost" value="true"/>
+      <option name="nInfect" value="true"/>
+      <option name="nPatent" value="true"/>
+      <option name="sumlogDens" value="true"/>
+      <option name="totalInfs" value="true"/>
+      <option name="totalPatentInf" value="true"/>
+      <option name="nUncomp" value="true"/>
+      <option name="nSevere" value="true"/>
+    </SurveyOptions>
+    <surveys diagnostic="microscopy">
+      <surveyTime>2001-06-30</surveyTime>
+      <surveyTime>2002-01-01</surveyTime>
+    </surveys>
+    <ageGroup lowerbound="0">
+      <group upperbound="2"/>
+      <group upperbound="10"/>
+      <group upperbound="90"/>
+    </ageGroup>
+  </monitoring>
+  <interventions name="none"/>
+  <healthSystem>
+    <DecisionTree5Day name="hs_5d">
+      <pSeekOfficialCareUncomplicated1 value="0.25"/>
+      <pSelfTreatUncomplicated value="0.0"/>
+      <pSeekOfficialCareUncomplicated2 value="0.25"/>
+      <pSeekOfficialCareSevere value="0.48"/>
+      <treeUCOfficial><treatSimple durationBlood="5d" durationLiver="0d"/></treeUCOfficial>
+      <treeUCSelfTreat><noTreatment/></treeUCSelfTreat>
+      <cureRateSevere value="0.95"/>
+      <treatmentSevere>
+        <clearInfections stage="blood" timesteps="5d"/>
+      </treatmentSevere>
+    </DecisionTree5Day>
+    <CFR>
+      <group lowerbound="0" value="0.09189"/>
+      <group lowerbound="1" value="0.061"/>
+      <group lowerbound="5" value="0.036"/>
+    </CFR>
+    <pSequelaeInpatient>
+      <group lowerbound="0" value="0.0132"/>
+      <group lowerbound="5" value="0.005"/>
+    </pSequelaeInpatient>
+  </healthSystem>
+  <entomology mode="forced" name="nonvec_ento" scaledAnnualEIR="15.0">
+    <nonVector eipDuration="10">
+      <EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily><EIRDaily>1.0</EIRDaily>
+    </nonVector>
+  </entomology>
+  <diagnostics>
+    <diagnostic name="microscopy" units="Other">
+      <deterministic minDensity="1.0"/>
+    </diagnostic>
+    <diagnostic name="neonatal_diag" units="Other">
+      <deterministic minDensity="40.0"/>
+    </diagnostic>
+  </diagnostics>
+  <model>
+    <ModelOptions>
+      <option name="MOLINEAUX_WITHIN_HOST_MODEL" value="true"/>
+      <option name="FIRST_LOCAL_MAXIMUM_GAMMA" value="true"/>
+      <option name="MEAN_DURATION_GAMMA" value="true"/>
+    </ModelOptions>
+    <clinical healthSystemMemory="30d">
+      <NeonatalMortality diagnostic="neonatal_diag"/>
+    </clinical>
+    <human>
+      <availabilityToMosquitoes>
+        <group lowerbound="0.0" value="0.225940909648"/>
+        <group lowerbound="1.0" value="0.286173633441"/>
+        <group lowerbound="2.0" value="0.336898395722"/>
+        <group lowerbound="5.0" value="0.462585034014"/>
+        <group lowerbound="10.0" value="0.673151750973"/>
+        <group lowerbound="15.0" value="0.836448598131"/>
+        <group lowerbound="20.0" value="1.0"/>
+        <group lowerbound="20.0" value="1.0"/>
+      </availabilityToMosquitoes>
+      <weight multStdDev="0.14">
+        <group lowerbound="0.0" value="13.9856718"/>
+        <group lowerbound="5.0" value="28.48868784"/>
+        <group lowerbound="15.0" value="54.36"/>
+        <group lowerbound="20.0" value="60.0"/>
+        <group lowerbound="20.0" value="60.0"/>
+      </weight>
+    </human>
+    <computationParameters iseed="5"/>
+    <parameters interval="1" latentp="15d">
+      <parameter name="negLogOneMinusSinf" number="1" value="0.050736"/>
+      <parameter name="Estar" number="2" value="0.03247"/>
+      <parameter name="Simm" number="3" value="0.138161"/>
+      <parameter name="Xstar_p" number="4" value="1514.386"/>
+      <parameter name="gamma_p" number="5" value="2.036925"/>
+      <parameter name="sigma2i" number="6" value="0.0"/>
+      <parameter name="CumulativeYstar" number="7" value="35158523.31"/>
+      <parameter name="CumulativeHstar" number="8" value="97.33465"/>
+      <parameter name="negLogOneMinusAlphaM" number="9" value="2.33031"/>
+      <parameter name="decayM" number="10" value="2.531065"/>
+      <parameter name="sigma2_0" number="11" value="0.655747"/>
+      <parameter name="Xstar_v" number="12" value="0.916181"/>
+      <parameter name="Ystar2" number="13" value="6502.26"/>
+      <parameter name="alpha" number="14" value="142601.9"/>
+      <parameter name="densityBiasNonGarki" number="15" value="0.177378"/>
+      <parameter name="baselineAvailabilityShape" number="16" value="1.0"/>
+      <parameter name="logOddsRatioCFCommunity" number="17" value="0.736202"/>
+      <parameter name="indirectRiskCofactor" number="18" value="0.018777"/>
+      <parameter name="nonMalariaInfantMortality" number="19" value="49.539"/>
+      <parameter name="densityBiasGarki" number="20" value="4.7961"/>
+      <parameter name="severeMalariaThreshold" number="21" value="784455.6"/>
+      <parameter name="immunityPenalty" number="22" value="1.0"/>
+      <parameter name="immuneEffectorDecay" number="23" value="0.0"/>
+      <parameter name="comorbidityIntercept" number="24" value="0.0968"/>
+      <parameter name="YstarHalfLife" number="25" value="0.275437"/>
+      <parameter name="Ystar1" number="26" value="0.59654"/>
+      <parameter name="asexualImmunityDecay" number="27" value="0.0"/>
+      <parameter name="Ystar0" number="28" value="296.302"/>
+      <parameter name="criticalAgeForComorbidity" number="30" value="0.117383"/>
+      <parameter name="meanLocalMaxDensity" number="34" value="4.7601"/>
+      <parameter name="sdLocalMaxDensity" number="35" value="0.5008"/>
+      <parameter name="meanDiffPosDays" number="36" value="2.2736"/>
+      <parameter name="sdDiffPosDays" number="37" value="0.2315"/>
+    </parameters>
+  </model>
+</om:scenario>

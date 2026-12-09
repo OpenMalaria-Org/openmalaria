@@ -33,6 +33,7 @@ set (OM_BOXTEST_NAMES
   # MultiVecPopInterventions
   NamawalaArabiensis
   NoInterv
+  MolineauxGamma
   NoMPDLarviciding
   Penny
   # model deactivated: R_0
